@@ -132,9 +132,7 @@
             width: 100%;
             max-width: 720px;
             min-height: 540px;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(255, 255, 255, 0.14);
             border: 1px solid rgba(255, 255, 255, 0.22);
             border-radius: 28px;
             padding: 36px 28px;
@@ -185,8 +183,6 @@
 
         @media (max-width: 700px), (prefers-reduced-motion: reduce) {
             .container {
-                backdrop-filter: none;
-                -webkit-backdrop-filter: none;
                 background: rgba(255, 255, 255, 0.14);
             }
         }
@@ -515,7 +511,7 @@
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.3);
             background: rgba(255, 255, 255, 0.16);
-            backdrop-filter: blur(8px);
+            background: rgba(35, 35, 45, 0.92);
             color: #fff;
             font-size: 1.2rem;
             cursor: pointer;
@@ -899,7 +895,8 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const snowCount = window.innerWidth < 700 ? 35 : 55;
+        const isMobile = window.innerWidth < 700;
+        const snowCount = isMobile ? 18 : 30;
         const snowflakes = Array.from({ length: snowCount }, () => ({
             x: Math.random() * W,
             y: Math.random() * H,
@@ -956,8 +953,9 @@
         }
 
         let lastFrame = 0;
+        const frameInterval = isMobile ? 1000 / 18 : 1000 / 24;
         function animationLoop(timestamp) {
-            if (timestamp - lastFrame >= 1000 / 30) {
+            if (timestamp - lastFrame >= frameInterval) {
                 animate(timestamp);
                 lastFrame = timestamp;
             }
