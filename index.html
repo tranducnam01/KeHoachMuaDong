@@ -469,31 +469,29 @@
             position: relative;
         }
 
-        /* Phiếu hẹn hò */
-        .ticket {
+        /* Thông báo chúc mừng */
+        .celebration-card {
             background: linear-gradient(135deg, #fffdf7, #ffe5ec);
             color: #590d22;
-            border: 2px dashed #e63946;
             border-radius: 22px;
             padding: 22px 26px;
             width: 100%;
             max-width: 500px;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+            text-align: center;
         }
 
-        .ticket h3 {
+        .celebration-card h3 {
             font-family: 'Pacifico', cursive;
             color: var(--red);
             font-size: 1.5rem;
             margin-bottom: 10px;
         }
 
-        .ticket-row {
-            display: flex;
-            justify-content: space-between;
-            border-bottom: 1px dashed rgba(89, 13, 34, 0.2);
-            padding: 8px 0;
-            font-size: 0.96rem;
+        .celebration-card p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #590d22;
         }
 
         /* Thanh công cụ góc màn hình */
@@ -667,7 +665,7 @@
             </div>
         </section>
 
-        <!-- BƯỚC 4: Ăn mừng & Phiếu hẹn hò -->
+        <!-- BƯỚC 4: Ăn mừng -->
         <section class="step" id="step4">
             <span class="badge">🎉 YEAHHH! EM ĐỒNG Ý RỒI!</span>
             <h1>Chính Thức Là Của Nhau!</h1>
@@ -676,12 +674,9 @@
                 anh.
             </p>
 
-            <div class="ticket">
-                <h3>🎟️ Phiếu Hẹn Hò Giáng Sinh</h3>
-                <div class="ticket-row"><strong>Dành cho:</strong> <span class="js-her-name">Em</span></div>
-                <div class="ticket-row"><strong>Cùng với:</strong> <span class="js-my-name">Anh</span></div>
-                <div class="ticket-row"><strong>Địa điểm:</strong> <span>Quán cà phê ấm áp & dạo phố Noel</span></div>
-                <div class="ticket-row"><strong>Hiệu lực:</strong> <span>Mãi mãi ❤️</span></div>
+            <div class="celebration-card">
+                <h3>🎉 Chúc mừng!</h3>
+                <p>Em đã có được tôi rồi ❤️</p>
             </div>
 
             <button class="btn btn-gold" onclick="burstHearts(120)">🎆 Bắn thêm pháo hoa trái tim</button>
