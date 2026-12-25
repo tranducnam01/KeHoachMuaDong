@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giáng Sinh An Lành & Điều Bí Mật Dành Cho Em ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Dancing+Script:wght@700&family=Pacifico&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --red: #e63946;
+            --dark-red: #b5172a;
+            --pink: #ff6b8b;
+            --soft-pink: #ffe5ec;
+            --gold: #ffd166;
+            --cream: #fffdf7;
+            --green: #1b4332;
+            --light-green: #2d6a4f;
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top, #1d3557 0%, #0f2027 55%, #16242d 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            transition: background 1.2s ease;
+        }
+
+        body.romantic-bg {
+            background: radial-gradient(circle at top, #590d22 0%, #3d0814 50%, #1a050b 100%);
+        }
+
+        /* Canvas tuyết rơi & pháo hoa trái tim */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Dây đèn nháy Giáng sinh */
+        .lights {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .light {
+            width: 14px;
+            height: 22px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 6px;
+            position: relative;
+            animation: blink 1.6s infinite alternate;
+        }
+
+        .light::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: 4px;
+            width: 6px;
+            height: 7px;
+            background: #222;
+            border-radius: 2px;
+        }
+
+        .light:nth-child(4n+1) {
+            background: #ff4d6d;
+            box-shadow: 0 0 18px #ff4d6d;
+            animation-delay: 0s;
+        }
+
+        .light:nth-child(4n+2) {
+            background: #ffd166;
+            box-shadow: 0 0 18px #ffd166;
+            animation-delay: 0.4s;
+        }
+
+        .light:nth-child(4n+3) {
+            background: #06d6a0;
+            box-shadow: 0 0 18px #06d6a0;
+            animation-delay: 0.8s;
+        }
+
+        .light:nth-child(4n+4) {
+            background: #4cc9f0;
+            box-shadow: 0 0 18px #4cc9f0;
+            animation-delay: 1.2s;
+        }
+
+        @keyframes blink {
+            from {
+                opacity: 0.45;
+                transform: scale(0.92);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1.08);
+            }
+        }
+
+        /* Khung chính */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 720px;
+            min-height: 540px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 28px;
+            padding: 36px 28px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .step {
+            display: none;
+            width: 100%;
+            animation: fadeInUp 0.7s ease forwards;
+        }
+
+        .step.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 209, 102, 0.18);
+            border: 1px solid rgba(255, 209, 102, 0.55);
+            color: var(--gold);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--gold);
+            text-shadow: 0 4px 18px rgba(255, 209, 102, 0.35);
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 4.8vw, 2.7rem);
+            color: #ffccd5;
+            line-height: 1.25;
+        }
+
+        p.lead {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 560px;
+        }
+
+        /* Hộp quà 3D */
+        .gift-wrapper {
+            perspective: 900px;
+            margin: 12px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .gift-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            animation: bounceGift 2.2s infinite ease-in-out;
+            transition: transform 0.3s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.06);
+        }
+
+        @keyframes bounceGift {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-8px) rotate(-2deg);
+            }
+
+            75% {
+                transform: translateY(-8px) rotate(2deg);
+            }
+        }
+
+        .gift-lid {
+            position: absolute;
+            top: 0;
+            left: -8px;
+            width: 166px;
+            height: 42px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            border-radius: 10px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28);
+            z-index: 3;
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s;
+        }
+
+        .gift-lid::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .gift-bow {
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.2rem;
+            z-index: 4;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+        }
+
+        .gift-body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 150px;
+            height: 114px;
+            background: linear-gradient(135deg, #e63946, #a4161a);
+            border-radius: 0 0 14px 14px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+        }
+
+        .gift-body::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .gift-wrapper.open .gift-lid {
+            transform: translateY(-95px) rotate(-22deg);
+            opacity: 0;
+        }
+
+        /* Nút bấm */
+        .btn {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 13px 28px;
+            border-radius: 999px;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff4d6d, #e63946);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 26px rgba(230, 57, 70, 0.45);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffd166, #f4a261);
+            color: #3d1e00;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            position: relative;
+        }
+
+        /* 3 thẻ lật */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            width: 100%;
+            margin: 8px 0;
+        }
+
+        @media (max-width: 620px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .flip-card {
+            background: transparent;
+            height: 170px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .flip-front {
+            background: linear-gradient(145deg, rgba(255, 77, 109, 0.35), rgba(255, 209, 102, 0.2));
+            font-weight: 700;
+        }
+
+        .flip-front span {
+            font-size: 2.1rem;
+            margin-bottom: 8px;
+        }
+
+        .flip-back {
+            background: #fffdf7;
+            color: #590d22;
+            transform: rotateY(180deg);
+            font-size: 0.94rem;
+            line-height: 1.5;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Bức thư tỏ tình */
+        .letter-box {
+            background: var(--cream);
+            color: #4a1525;
+            border-radius: 22px;
+            padding: 26px 24px;
+            width: 100%;
+            max-width: 580px;
+            text-align: left;
+            line-height: 1.75;
+            font-size: 1.02rem;
+            box-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
+            border-top: 6px solid var(--pink);
+            min-height: 170px;
+        }
+
+        .letter-box .sign {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: var(--red);
+            margin-top: 12px;
+        }
+
+        .confess-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            min-height: 60px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Phiếu hẹn hò */
+        .ticket {
+            background: linear-gradient(135deg, #fffdf7, #ffe5ec);
+            color: #590d22;
+            border: 2px dashed #e63946;
+            border-radius: 22px;
+            padding: 22px 26px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.25);
+        }
+
+        .ticket h3 {
+            font-family: 'Pacifico', cursive;
+            color: var(--red);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .ticket-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(89, 13, 34, 0.2);
+            padding: 8px 0;
+            font-size: 0.96rem;
+        }
+
+        /* Thanh công cụ góc màn hình */
+        .fab-group {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .fab {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        /* Modal tùy chỉnh */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            padding: 16px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: #fffdf7;
+            color: #3a121d;
+            width: 100%;
+            max-width: 440px;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal h3 {
+            margin-bottom: 14px;
+            color: var(--red);
+        }
+
+        .field {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .field input,
+        .field textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="fxCanvas"></canvas>
+
+    <!-- Dây đèn nháy -->
+    <div class="lights" id="lights"></div>
+
+    <main class="container">
+        <!-- BƯỚC 1: Mở quà Giáng sinh -->
+        <section class="step active" id="step1">
+            <span class="badge">🎄 MERRY CHRISTMAS 2026</span>
+            <h1>Giáng Sinh An Lành<br />Gửi <span class="js-her-name">Em</span>!</h1>
+            <p class="lead">
+                Giữa tiết trời se lạnh của đêm Noel, anh có một món quà nho nhỏ và một điều bí mật muốn gửi đến riêng
+                em. Bấm vào hộp quà để mở nhé!
+            </p>
+
+            <div class="gift-wrapper" id="giftBtn" title="Bấm để mở quà">
+                <div class="gift-box">
+                    <div class="gift-bow">🎀</div>
+                    <div class="gift-lid"></div>
+                    <div class="gift-body"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-gold" onclick="openGift()">🎁 Mở quà Giáng sinh</button>
+        </section>
+
+        <!-- BƯỚC 2: 3 thẻ lý do -->
+        <section class="step" id="step2">
+            <span class="badge">✨ BÍ MẬT THỨ 2</span>
+            <h2>3 Điều Anh Thích Nhất Ở <span class="js-her-name">Em</span></h2>
+            <p class="lead">Chạm vào từng tấm thẻ để lật mở nhé!</p>
+
+            <div class="cards-grid">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front"><span>🌟</span>Lý do #1</div>
+                        <div class="flip-back">Nụ cười của em luôn làm một ngày mệt mỏi của anh trở nên ấm áp và nhẹ
+                            nhàng hơn.</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front"><span>❄️</span>Lý do #2</div>
+                        <div class="flip-back">Cách em nói chuyện và quan tâm mọi người khiến anh cảm thấy rất bình yên
+                            khi ở cạnh.</div>
+                    </div>
+                </div>
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-inner">
+                        <div class="flip-front"><span>❤️</span>Lý do #3</div>
+                        <div class="flip-back">Vì em là chính em — đặc biệt theo một cách mà không ai khác có thể thay
+                            thế được.</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="goToConfession()">💌 Đọc bức thư cuối cùng</button>
+        </section>
+
+        <!-- BƯỚC 3: Thư gõ chữ & tỏ tình -->
+        <section class="step" id="step3">
+            <span class="badge">💌 LỜI TỎ TÌNH</span>
+            <h2>Có Một Điều Anh Muốn Nói...</h2>
+
+            <div class="letter-box">
+                <div id="typedText"></div>
+                <div class="sign">— <span class="js-my-name">Anh</span> ❤️</div>
+            </div>
+
+            <h2 id="questionText" style="margin-top:6px; opacity:0; transition:opacity 0.6s;">
+                <span class="js-her-name">Em</span> làm người yêu anh nhé? 💕
+            </h2>
+
+            <div class="confess-actions" id="confessActions" style="opacity:0; transition:opacity 0.6s;">
+                <button class="btn btn-primary" id="yesBtn" onclick="acceptLove()">💖 Em đồng ý!</button>
+                <button class="btn btn-no" id="noBtn">🙈 Để em suy nghĩ...</button>
+            </div>
+        </section>
+
+        <!-- BƯỚC 4: Ăn mừng & Phiếu hẹn hò -->
+        <section class="step" id="step4">
+            <span class="badge">🎉 YEAHHH! EM ĐỒNG Ý RỒI!</span>
+            <h1>Chính Thức Là Của Nhau!</h1>
+            <p class="lead">
+                Cảm ơn <span class="js-her-name">Em</span> vì đã biến mùa Giáng sinh năm nay thành kỷ niệm đẹp nhất của
+                anh.
+            </p>
+
+            <div class="ticket">
+                <h3>🎟️ Phiếu Hẹn Hò Giáng Sinh</h3>
+                <div class="ticket-row"><strong>Dành cho:</strong> <span class="js-her-name">Em</span></div>
+                <div class="ticket-row"><strong>Cùng với:</strong> <span class="js-my-name">Anh</span></div>
+                <div class="ticket-row"><strong>Địa điểm:</strong> <span>Quán cà phê ấm áp & dạo phố Noel</span></div>
+                <div class="ticket-row"><strong>Hiệu lực:</strong> <span>Mãi mãi ❤️</span></div>
+            </div>
+
+            <button class="btn btn-gold" onclick="burstHearts(120)">🎆 Bắn thêm pháo hoa trái tim</button>
+        </section>
+    </main>
+
+    <!-- Nút nhạc & tùy chỉnh -->
+    <div class="fab-group">
+        <button class="fab" id="musicBtn" title="Bật/Tắt nhạc" onclick="toggleMusic()">🔇</button>
+        <button class="fab" title="Tùy chỉnh tên & lời tỏ tình" onclick="openSettings()">⚙️</button>
+    </div>
+
+    <!-- Modal tùy chỉnh -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <h3>⚙️ Tùy chỉnh thông tin</h3>
+            <div class="field">
+                <label>Tên người ấy</label>
+                <input type="text" id="inputHerName" placeholder="Ví dụ: Linh" />
+            </div>
+            <div class="field">
+                <label>Tên của bạn</label>
+                <input type="text" id="inputMyName" placeholder="Ví dụ: Nam" />
+            </div>
+            <div class="field">
+                <label>Nội dung bức thư tỏ tình</label>
+                <textarea id="inputLetter"></textarea>
+            </div>
+            <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:14px;">
+                <button class="btn btn-no" style="color:#333; border-color:#ccc;"
+                    onclick="closeSettings()">Đóng</button>
+                <button class="btn btn-primary" onclick="saveSettings()">Lưu thay đổi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu mặc định (có thể sửa trực tiếp ở đây hoặc qua nút bánh răng)
+        const config = {
+            herName: 'Em',
+            myName: 'Anh',
+            letter: 'Sau bao nhiêu ngày mong mỏi(không đếm xuể) , Cậu làm người yêu tớ nhé '
+        };
+
+        // Tạo dây đèn nháy
+        const lightsEl = document.getElementById('lights');
+        for (let i = 0; i < 18; i++) {
+            const bulb = document.createElement('div');
+            bulb.className = 'light';
+            lightsEl.appendChild(bulb);
+        }
+
+        // Cập nhật text động
+        function syncText() {
+            document.querySelectorAll('.js-her-name').forEach(el => el.textContent = config.herName);
+            document.querySelectorAll('.js-my-name').forEach(el => el.textContent = config.myName);
+        }
+        syncText();
+
+        // Chuyển bước
+        function showStep(num) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step' + num).classList.add('active');
+        }
+
+        // Mở hộp quà
+        function openGift() {
+            const gift = document.getElementById('giftBtn');
+            gift.classList.add('open');
+            burstHearts(65);
+            if (!musicPlaying) toggleMusic();
+            setTimeout(() => showStep(2), 750);
+        }
+
+        // Lật thẻ
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            burstHearts(12);
+        }
+
+        // Hiệu ứng gõ chữ tỏ tình
+        let typingTimer = null;
+        function goToConfession() {
+            document.body.classList.add('romantic-bg');
+            currentTrack = 'romantic';
+            showStep(3);
+            burstHearts(30);
+
+            const target = document.getElementById('typedText');
+            const qEl = document.getElementById('questionText');
+            const actEl = document.getElementById('confessActions');
+            target.textContent = '';
+            qEl.style.opacity = '0';
+            actEl.style.opacity = '0';
+
+            if (typingTimer) clearInterval(typingTimer);
+            let idx = 0;
+            const fullText = config.letter;
+            typingTimer = setInterval(() => {
+                target.textContent += fullText[idx];
+                idx++;
+                if (idx >= fullText.length) {
+                    clearInterval(typingTimer);
+                    qEl.style.opacity = '1';
+                    actEl.style.opacity = '1';
+                }
+            }, 38);
+        }
+
+        // Nút từ chối chạy trốn
+        const noBtn = document.getElementById('noBtn');
+        const noTexts = ['Thật không đó? 🥺', 'Cho anh cơ hội nhé!', 'Bấm nút kia đi mà ❤️', 'Không thoát được đâu 😆'];
+        let noCount = 0;
+        function moveNoBtn() {
+            const x = (Math.random() - 0.5) * 200;
+            const y = (Math.random() - 0.5) * 90;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            noBtn.textContent = noTexts[noCount % noTexts.length];
+            noCount++;
+        }
+        noBtn.addEventListener('mouseenter', moveNoBtn);
+        noBtn.addEventListener('click', moveNoBtn);
+
+        // Đồng ý tỏ tình
+        function acceptLove() {
+            showStep(4);
+            burstHearts(150);
+        }
+
+        // Modal cài đặt
+        function openSettings() {
+            document.getElementById('inputHerName').value = config.herName;
+            document.getElementById('inputMyName').value = config.myName;
+            document.getElementById('inputLetter').value = config.letter;
+            document.getElementById('settingsModal').classList.add('show');
+        }
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('show');
+        }
+        function saveSettings() {
+            config.herName = document.getElementById('inputHerName').value.trim() || 'Em';
+            config.myName = document.getElementById('inputMyName').value.trim() || 'Anh';
+            config.letter = document.getElementById('inputLetter').value.trim() || config.letter;
+            syncText();
+            closeSettings();
+        }
+
+        // Nhạc nền bằng Web Audio API (không cần file MP3 ngoài)
+        let audioCtx = null;
+        let musicTimer = null;
+        let musicPlaying = false;
+        let currentTrack = 'jingle';
+        let noteIndex = 0;
+
+        const jingleNotes = [
+            [659, 0.25], [659, 0.25], [659, 0.5],
+            [659, 0.25], [659, 0.25], [659, 0.5],
+            [659, 0.25], [784, 0.25], [523, 0.35], [587, 0.15], [659, 0.7]
+        ];
+        const romanticNotes = [
+            [523, 0.45], [659, 0.45], [784, 0.45], [1046, 0.7],
+            [880, 0.45], [784, 0.45], [659, 0.45], [587, 0.7]
+        ];
+
+        function playNextNote() {
+            if (!musicPlaying || !audioCtx) return;
+            const track = currentTrack === 'romantic' ? romanticNotes : jingleNotes;
+            const [freq, dur] = track[noteIndex % track.length];
+            noteIndex++;
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = currentTrack === 'romantic' ? 'sine' : 'triangle';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + dur);
+
+            musicTimer = setTimeout(playNextNote, dur * 1000 + 40);
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (!musicPlaying) {
+                audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+                musicPlaying = true;
+                btn.textContent = '🎵';
+                playNextNote();
+            } else {
+                musicPlaying = false;
+                clearTimeout(musicTimer);
+                btn.textContent = '🔇';
+            }
+        }
+
+        // Canvas tuyết rơi & pháo hoa trái tim
+        const canvas = document.getElementById('fxCanvas');
+        const ctx = canvas.getContext('2d');
+        let W, H;
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const snowflakes = Array.from({ length: 85 }, () => ({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: Math.random() * 3.2 + 1.2,
+            s: Math.random() * 1.3 + 0.5,
+            d: Math.random() * 0.8 - 0.4
+        }));
+
+        const hearts = [];
+        function burstHearts(count = 40) {
+            const emojis = ['❤️', '💖', '💕', '✨', '❄️'];
+            for (let i = 0; i < count; i++) {
+                hearts.push({
+                    x: W / 2 + (Math.random() - 0.5) * 180,
+                    y: H / 2 + (Math.random() - 0.5) * 80,
+                    vx: (Math.random() - 0.5) * 9,
+                    vy: (Math.random() - 0.85) * 9,
+                    size: Math.random() * 18 + 14,
+                    life: 1,
+                    emoji: emojis[Math.floor(Math.random() * emojis.length)]
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, W, H);
+
+            // Tuyết
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            for (const f of snowflakes) {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fill();
+                f.y += f.s;
+                f.x += f.d;
+                if (f.y > H) { f.y = -6; f.x = Math.random() * W; }
+                if (f.x > W) f.x = 0;
+                if (f.x < 0) f.x = W;
+            }
+
+            // Trái tim bay
+            for (let i = hearts.length - 1; i >= 0; i--) {
+                const h = hearts[i];
+                ctx.globalAlpha = Math.max(0, h.life);
+                ctx.font = `${h.size}px serif`;
+                ctx.fillText(h.emoji, h.x, h.y);
+                h.x += h.vx;
+                h.y += h.vy;
+                h.vy += 0.14;
+                h.life -= 0.014;
+                if (h.life <= 0) hearts.splice(i, 1);
+            }
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+
+</html>
